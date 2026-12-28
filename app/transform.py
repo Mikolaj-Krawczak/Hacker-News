@@ -3,15 +3,33 @@ import re
 import pandas as pd
 
 PATTERNS = {
+    # języki
     "Python": r"\bpython\b",
-    "SQL": r"\b(sql|postgres|postgresql|sqlite|mysql)\b",
-    "Docker": r"\bdocker\b",
-    "Kafka": r"\bkafka\b",
-    "AWS": r"\baws\b",
-    "Rust": r"\brust\b",
+    "Java": r"\bjava\b",
     "JavaScript": r"\b(javascript|typescript)\b",
-    "AI": r"\b(ai|llm|llms)\b",
+    "Rust": r"\brust\b",
+    "Go": r"\bgolang\b",
+    "C++": r"\bc\+\+",
+    # dane
+    "SQL": r"\b(sql|postgres|postgresql|sqlite|mysql)\b",
+    "NoSQL": r"\b(nosql|mongodb|redis|cassandra)\b",
+    "Data Engineering": r"\b(etl|elt|airflow|spark|databricks|snowflake|data pipelines?)\b",
+    "Kafka": r"\bkafka\b",
+    # chmura i DevOps
+    "AWS": r"\baws\b",
+    "Azure": r"\bazure\b",
+    "GCP": r"\b(gcp|google cloud)\b",
+    "Docker": r"\bdocker\b",
+    "Kubernetes": r"\b(kubernetes|k8s)\b",
+    "Terraform": r"\bterraform\b",
+    "Linux": r"\blinux\b",
+    "Git": r"\b(git|github|gitlab)\b",
+    # pozostałe
+    "AI": r"\b(ai|llms?)\b",
+    "Security": r"\b(security|vulnerability|malware|ransomware)\b",
+    "Web": r"\b(react|vue|angular|node\.?js|django|fastapi)\b",
 }
+
 COLUMNS = ["id", "title", "score", "author", "created_at"]
 
 
