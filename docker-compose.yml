@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hn
+      POSTGRES_PASSWORD: hn   # tylko do lokalnego demo
+      POSTGRES_DB: hn
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hn -d hn"]
+      interval: 3s
+      retries: 10
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://hn:hn@db:5432/hn
+      INTERVAL_MINUTES: "30"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
